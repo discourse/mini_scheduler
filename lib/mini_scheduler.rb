@@ -68,7 +68,7 @@ module MiniScheduler
       schedules.each { |schedule| manager.ensure_schedule!(schedule) if schedule.queue == queue }
 
       Thread.new do
-        while true
+        while Thread.main.alive?
           begin
             manager.tick if !self.skip_schedule || !self.skip_schedule.call
           rescue => e
